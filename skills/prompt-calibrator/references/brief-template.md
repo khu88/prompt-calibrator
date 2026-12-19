@@ -1,48 +1,38 @@
-# Brief Templates
+# Brief and handoff templates
 
-A brief is optional. Use one when it helps coordinate consequential decisions, support a handoff, satisfy a user-requested planning checkpoint, or deliver a prompt for another agent. Ordinary work does not need a separate document or fixed response format.
-
-Use the user's language. Keep only useful information, omit empty fields, and reuse existing project status documents instead of creating a parallel record. Do not require a confirmation merely because a brief was written.
+Use only the fields that affect execution, review or recovery. Reuse the project's existing records. A brief by itself creates no approval step.
 
 ## Compact brief
 
 ```markdown
-# Task brief: {task name}
-
-## Goal and scope
-{Requested result and deliverable; exact target, included work, and important exclusions.}
-
-## Key decisions and assumptions
-- {Confirmed decision and its source, or a consequential assumption and its basis.}
-- {Applicable constraints and existing authorization.}
-
-## Acceptance
-- {Observable completion condition and the check that will verify it.}
-
-## Pending confirmation
-- {Unresolved consequential question or missing approval; the work that depends on it.}
+- **Goal and scope** — {deliverable, target, inclusions and exclusions}
+- **Decisions and assumptions** — {confirmed decisions and evidence, separate assumptions and their basis}
+- **Acceptance** — {observable outcome and how to check it}
+- **Open items** — {missing facts or approvals, affected steps, independent work that can continue}
 ```
 
-Do not fill a pending item with a guessed answer. State which independent authorized work can continue. If the user asks to review a plan before changes, present the concrete proposed changes and checks, then wait at that checkpoint.
+If the user requests a plan before changes, include the proposed edits, checks and material trade-offs. Stop at the requested checkpoint.
 
 ## Handoff or delegated task
 
-Add only what the recipient needs beyond the compact brief:
+Add what the recipient needs beyond the brief. Share only permitted information and point to relevant sources where possible.
 
 ```text
-Context: {relevant evidence, prior decisions, and where to find them}
-Output: {expected artifact or response format}
-Interfaces and ownership: {shared contracts, files, and coordination dependencies}
-Boundaries and budget: {allowed work, applicable limits, and approvals still required}
-If blocked: {return the consequential missing information; continue only independent authorized work}
+Deliver {output} for {target}. Use {sources and prior decisions}.
+Coordinate {interfaces, ownership and dependencies} with {other contributors}.
+Stay within {permitted actions, resources, budget and review points}.
+Verify with {checks}. Return {evidence, unresolved items and next step}.
 ```
 
-Pass the information the recipient needs without assuming how much conversation history it inherits. A subtask cannot grant permissions beyond those available to the parent task. Reuse the acceptance conditions above, adding a task-specific check only when needed.
+For interrupted work, add the last verified state, incomplete checks and a safe way to resume. The recipient should recheck current state before repeating an action. Delegation cannot expand authority.
 
-## A prompt for another agent
+## Prompt for another agent
 
-When the user requests only a refined prompt, produce the requested prompt and do not execute its task. Include the compact brief and any necessary context, plus these working rules when useful:
+When the user only wants a prompt, output it and stop. Keep missing facts visible as placeholders. A prompt can describe a proposed action without claiming it was approved.
 
 ```text
-Read the available context before asking. Follow the stated scope, constraints, and authorization boundaries. Resolve low-risk implementation details from project conventions; do not guess consequential missing facts or treat silence as permission. Pause only dependent work when an answer or approval is required. Finish by reporting the result, actual verification, and unresolved items.
+Produce {deliverable} for {target} within {scope}. Preserve {constraints}.
+Use {evidence}. Verify {success condition} with {check}.
+Before {dependent action}, resolve {open decision or required approval}.
+Report the result, checks actually run and remaining gaps.
 ```

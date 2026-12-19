@@ -1,8 +1,8 @@
 {
   "name": "prompt-calibrator",
   "displayName": "Prompt Calibrator",
-  "version": "1.1.0",
-  "description": "Lightweight task clarification: read context, resolve consequential gaps, respect authorization, and record a short brief when useful.",
+  "version": "1.2.0",
+  "description": "Check available evidence, clarify decisions that change the result, and keep approved work moving. Includes a read-only scout and a local prompt reminder.",
   "author": {
     "name": "Prompt Calibrator contributors"
   },

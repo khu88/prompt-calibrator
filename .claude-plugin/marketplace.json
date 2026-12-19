@@ -3,12 +3,12 @@
   "owner": {
     "name": "Prompt Calibrator contributors"
   },
-  "description": "Lightweight task clarification for AI coding and research agents.",
+  "description": "Task clarification for coding and research agents.",
   "plugins": [
     {
       "name": "prompt-calibrator",
       "source": "./",
-      "description": "A clarification skill with an optional read-only scout and a reminder hook for consequential task gaps."
+      "description": "Check the project before asking questions. Includes a read-only scout and a local reminder for English and Chinese prompts."
     }
   ]
 }

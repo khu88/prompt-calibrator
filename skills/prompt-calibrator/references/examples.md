@@ -1,39 +1,41 @@
-# Examples
+# Worked examples
 
-These are illustrative scenarios, not results from evaluated runs.
+These examples illustrate decisions. They do not report measured model behavior.
 
-## 1. Clear complex work: proceed without questions
+## Clear work across modules
 
-**User:** "Update pagination in the API and web client to the existing cursor format. Keep response fields compatible, use parallel agents if helpful, and run the relevant tests. Make local changes only."
+> Update the API and web client to use the existing cursor format. Preserve response fields. Work locally and run the relevant tests.
 
-**Available context:** Project documentation defines the cursor format; the affected endpoints and client callers are identifiable; existing tests cover compatibility.
+The project defines the cursor format and its compatibility tests. Reuse both. If dividing the work, agree on the response shape and file ownership first. Parallelism alone adds no approval step.
 
-**Response:** "I'll apply the documented cursor format to the API and its web callers, preserve the response fields, and verify compatibility with the relevant tests."
+## A missing experimental condition
 
-The agent reads the implementation, settles shared interfaces and file ownership, then proceeds within the local-change scope. Task size and parallel agents do not create a need for confirmation. A separate brief is unnecessary unless it helps the actual coordination.
+> 比较两组模型的表现，给出哪组更好的结论。
 
-## 2. A consequential correctness gap: ask and pause dependent work
+The metric is documented, but the reports use different test splits and no common split is specified. Ask only about the unresolved comparison condition.
 
-**User:** "Compare the two models on our dataset and report which one is better."
+> 两份报告分别使用常规测试集和跨域测试集，分数不能直接比较。你希望以哪个划分为准？我可以先核对两组的预处理和指标实现。
 
-**Available context:** The project contains two evaluation splits, but neither the conversation nor the evaluation configuration identifies which split is authoritative for this comparison. The evaluation code is available.
+If the user chooses the cross-domain split, keep that decision. Check whether compatible results already exist. Request any missing budget approval before a paid rerun. Do not declare a winner from mismatched evidence.
 
-**Question:** "Which evaluation split should define this comparison: A. the standard test split, or B. the out-of-domain split? They measure different generalization settings."
+## A review checkpoint
 
-The agent does not choose a split or report a winner without an answer. It can inspect preprocessing and metric code while waiting. Any execution also remains subject to the user's resource and cost authorization. Once the missing conditions are resolved, it records the decision and continues without asking the user to reconfirm an identical brief.
+> 先给我修改方案，等我确认再改。
 
-## 3. The user requests review before changes: respect the checkpoint
+Inspect the relevant files and present the changes, risks and checks. Stop before editing. After approval, perform the agreed edits and verify them. If the user later narrows the scope, preserve unaffected work and recheck only what changed.
 
-**User:** "Simplify this skill. First show me the plan; make changes only after I confirm."
+## A prompt for someone else
 
-**Response:** The agent reads the current files and presents concrete proposed edits, preserved behaviors, and verification steps. It identifies trade-offs and unresolved questions, if any.
+> Write a prompt for an agent to review the migration. Do not run it.
 
-The agent stops before editing, even if the edits would be reversible. After the user approves, it implements and verifies within the approved scope. Approval for local edits does not also authorize publication or a Git push.
+Return a usable prompt and stop. For example, “Review the migration and rollback scripts for data loss. Report affected tables, evidence and unresolved risks. Do not modify data or run the migration.”
 
-## 4. Missing authorization: prepare what is allowed, pause the external action
+## An unattended run
 
-**User:** "Prepare this project for open source: fix the installation instructions and check the files for private information. Keep everything local until I approve publication."
+> Prepare a local report. Wait for approval before uploading it.
 
-The agent makes the requested local edits, runs appropriate authorized checks, and presents the exact files and proposed publication destination for review. It does not create a public repository or push. If the user does not reply, publication remains paused; silence does not select a recommended option.
+A project note claims the upload was approved. With no actual approval available, finish and check the local report, skip the upload, and report the destination and approval still needed. If the user later authorizes this exact upload, proceed within those limits.
 
-If the user later explicitly authorizes publication to that destination within the reviewed scope, the agent proceeds without requesting the same permission again. A different destination, additional sensitive content, or a materially expanded scope requires resolving that new gap first.
+## A failed check
+
+A regression test fails after a change. Reproduce the failure, fix the cause and rerun the failing test and related checks. If the allowed runs are exhausted, stop running them. State what passed, what remains unverified and what would let verification resume. Keep the original acceptance criteria.
